@@ -153,10 +153,20 @@ export default {
     selectedIndex: {
       handler(i) {
         if (!this.route && i !== undefined) {
-          this.internalSelectedIndex = i
+          this.selectTab(i)
         }
       },
       immediate: true,
+    },
+    'route.name': {
+      handler(name) {
+        if (this.route) {
+          this.tabs.forEach((tab) => {
+            tab.isActive = name === tab.to?.name
+          })
+        }
+      },
+      flush: 'sync',
     },
   },
   created() {

@@ -13,8 +13,12 @@ class BaserowEnterpriseConfig(AppConfig):
         from baserow_enterprise.audit_log.operations import (
             ListWorkspaceAuditLogEntriesOperationType,
         )
+        from baserow_enterprise.data_scanner.job_types import (
+            DataScanResultExportJobType,
+        )
 
         job_type_registry.register(AuditLogExportJobType())
+        job_type_registry.register(DataScanResultExportJobType())
 
         from baserow.api.user.registries import member_data_registry
         from baserow.core.action.registries import (
@@ -301,6 +305,9 @@ class BaserowEnterpriseConfig(AppConfig):
         connect_to_post_delete_signals_to_cascade_deletion_to_role_assignments()
 
         from baserow.core.notifications.registries import notification_type_registry
+        from baserow_enterprise.data_scanner.notification_types import (
+            DataScanNewResultsNotificationType,
+        )
         from baserow_enterprise.data_sync.notification_types import (
             PeriodicDataSyncDeactivatedNotificationType,
             TwoWaySyncDeactivatedNotificationType,
@@ -312,6 +319,7 @@ class BaserowEnterpriseConfig(AppConfig):
         )
         notification_type_registry.register(TwoWaySyncUpdateFailedNotificationType())
         notification_type_registry.register(TwoWaySyncDeactivatedNotificationType())
+        notification_type_registry.register(DataScanNewResultsNotificationType())
 
         from baserow_enterprise.assistant.tools import (
             CreateBuildersToolType,
@@ -380,6 +388,7 @@ class BaserowEnterpriseConfig(AppConfig):
         # which need to be filled first.
         import baserow_enterprise.assistant.tasks  # noqa: F401
         import baserow_enterprise.audit_log.signals  # noqa: F401
+        import baserow_enterprise.data_scanner.tasks  # noqa: F401
         import baserow_enterprise.ws.signals  # noqa: F401
 
 
