@@ -22,14 +22,13 @@
 
       <Button
         v-else-if="isAuthenticated && currentRouteName !== 'dashboard'"
-        tag="nuxt-link"
-        :to="{ name: 'dashboard' }"
         type="primary"
         size="large"
         icon="iconoir-nav-arrow-left"
+        @click="backToDashboard"
       >
-        {{ $t('errorLayout.backDashboard') }}</Button
-      >
+        {{ $t('errorLayout.backDashboard') }}
+      </Button>
 
       <Button
         v-else
@@ -46,6 +45,7 @@
 </template>
 
 <script>
+import { clearError } from '#imports'
 import { mapGetters } from 'vuex'
 import { logoutAndRedirectToLogin } from '@baserow/modules/core/utils/auth'
 
@@ -99,6 +99,10 @@ export default {
     }
   },
   methods: {
+    async backToDashboard() {
+      await clearError()
+      await this.$router.push({ name: 'dashboard' })
+    },
     refresh() {
       location.reload()
     },

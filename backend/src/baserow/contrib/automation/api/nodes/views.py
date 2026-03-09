@@ -1,5 +1,6 @@
 from typing import Dict
 
+from baserow.contrib.automation.workflows.handler import AutomationWorkflowHandler
 from django.db import transaction
 
 from drf_spectacular.types import OpenApiTypes
@@ -175,7 +176,7 @@ class AutomationNodesView(APIView):
         }
     )
     def get(self, request, workflow_id: int):
-        workflow = AutomationWorkflowService().get_workflow(request.user, workflow_id)
+        workflow = AutomationWorkflowHandler().get_workflow(workflow_id)
 
         nodes = AutomationNodeService().get_nodes(request.user, workflow)
 
