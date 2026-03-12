@@ -332,6 +332,8 @@ export const registerRealtimeEvents = (realtime) => {
     const view = store.getters['view/get'](data.view_id)
     if (view !== undefined) {
       if (store.getters['view/getSelectedId'] === view.id) {
+        await store.dispatch('page/view/grid/updateActiveGroupBys', [])
+
         const updateViewPromise = store.dispatch('view/forceUpdate', {
           view,
           values: data.view,
